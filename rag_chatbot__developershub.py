@@ -25,7 +25,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 print("✅ All imports successful!")
 
 import os
-os.environ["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"] = "your_groq_api_key_here"  # Apni real key yahan paste karo
+os.environ["GROQ_API_KEY"] = os.environ.get("GROQ_API_KEY", "")  # Set GROQ_API_KEY via environment / Streamlit secrets
 print("✅ API Key set!")
 
 from langchain_core.documents import Document
@@ -90,7 +90,7 @@ print(f"🔍 Test: Retrieved {len(test_docs)} chunks")
 print(f"\nSample:\n{test_docs[0].page_content[:150]}")
 
 llm = ChatGroq(
-    api_key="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",
+    api_key=os.environ.get("GROQ_API_KEY", ""),
     model="llama-3.3-70b-versatile",
     temperature=0.7
 )
@@ -145,7 +145,7 @@ st.set_page_config(page_title="AI/ML RAG Chatbot", page_icon="🤖")
 st.title("🤖 AI/ML Expert Chatbot")
 st.caption("Powered by RAG + LangChain + Groq LLaMA")
 
-GROQ_API_KEY = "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"
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")  # Set in Streamlit Secrets
 
 @st.cache_resource
 def setup_rag():
@@ -166,7 +166,7 @@ def setup_rag():
     embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
     vectorstore = FAISS.from_documents(chunks, embeddings)
     retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
-    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.3-70b-versatile", temperature=0.7)
+    llm = ChatGroq(api_key=os.environ.get("GROQ_API_KEY", ""), model="llama-3.3-70b-versatile", temperature=0.7)
     prompt = ChatPromptTemplate.from_messages([
         ("system", """You are a helpful AI/ML expert assistant.
 Answer questions using ONLY the provided context.
@@ -224,7 +224,7 @@ from pyngrok import ngrok, conf
 import subprocess, time
 
 # Apna ngrok authtoken yahan paste karo
-ngrok.set_auth_token("3DM3breo3KG3xHyTqsKH545QYEg_66STZ89XC6j7fNjz2eRKQ")
+ngrok.set_auth_token(os.environ.get("NGROK_AUTH_TOKEN", ""))  # Set NGROK_AUTH_TOKEN via environment
 
 # Streamlit run karo
 subprocess.Popen(["python", "-m", "streamlit", "run", "app.py",
